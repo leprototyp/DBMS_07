@@ -58,7 +58,8 @@ pg_isready
 
 > **Screenshot 1:** Take a screenshot showing all three version/status checks.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="813" height="544" alt="1" src="https://github.com/user-attachments/assets/85eb0bf6-2837-4933-8878-6346eba7a67e" />
+
 
 ---
 
@@ -111,19 +112,21 @@ Exit the REPL:
 > **Screenshot 2:** Take a screenshot showing all REPL interactions above,
 > including the f-string output.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="849" height="476" alt="2" src="https://github.com/user-attachments/assets/e6b4e4e8-755c-4c9f-91f8-301253bf1898" />
+
 
 ### Questions for Section 1
 
 **Question 1.1:** In the REPL, typing `2 ** 10` without `print` still shows
 `1024`. Why does this work in the REPL but *not* in a script file?
 
-> *Your answer:*
+> *Your answer:* In the REPL, Python automatically displays the result of the last expression.
+> In a script file, expressions are not displayed unless they are printed with print() or stored and used.
 
 **Question 1.2:** The f-string format specifier `:.2f` controls how `price`
 is displayed. What does it mean, and what would `:.4f` produce for `18.9`?
 
-> *Your answer:*
+> *Your answer:* :.2f formats a floating-point number with 2 digits after the decimal point. :.4f would display 18.9 as 18.9000.
 
 ---
 
@@ -167,13 +170,15 @@ Exit the REPL:
 can write `sqrt(144)` without the `math.` prefix. What is the drawback of
 this style compared to `import math`?
 
-> *Your answer:*
+> *Your answer:*Using from math import sqrt can make the code less clear because it is not obvious where sqrt comes from.
+> It can also create name conflicts with other functions having the same name.
 
 **Question 2.2:** The standard library is always available — it requires no
 installation. Name two other standard library modules (not `math`) and
 describe in one sentence what each one is used for.
 
-> *Your answer:*
+> *Your answer:*os is used to interact with the operating system, for example handling files and directories.
+datetime is used to work with dates and times.
 
 ---
 
@@ -234,7 +239,8 @@ python3 berechnung.py
 > **Screenshot 3:** Take a screenshot showing the terminal output of
 > `python3 berechnung.py`.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="828" height="177" alt="3" src="https://github.com/user-attachments/assets/46504660-85c0-4977-ba1f-8e8c0298121d" />
+
 
 ### Step 4 – Commit
 
@@ -251,13 +257,14 @@ it only under `if __name__ == "__main__"`. What is `__name__` set to when the
 file is run directly? What is it set to when the file is *imported* by another
 module — and why does this distinction matter?
 
-> *Your answer:*
+> *Your answer:*When the file is run directly, __name__ is set to "__main__". When it is imported, __name__ contains the module name.
+> This prevents the main code from running automatically during an import.
 
 **Question 3.2:** The `kreisflaeche` function could be defined without
 importing `math` by hard-coding `3.14159` instead of `math.pi`. Give one
 concrete reason why using `math.pi` is preferable.
 
-> *Your answer:*
+> *Your answer:*math.pi is more accurate and reliable because it uses Python's built-in constant instead of an approximate manually written value.
 
 ---
 
@@ -417,7 +424,8 @@ uv --version
 
 > **Screenshot 4:** Take a screenshot showing the `uv --version` output.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="826" height="82" alt="4" src="https://github.com/user-attachments/assets/d297286b-1abc-4d8e-84cd-6c72c6468a73" />
+
 
 ---
 
@@ -493,7 +501,8 @@ uv run python3 berechnung.py
 > **Screenshot 5:** Take a screenshot showing the colourful table output
 > from `uv run`.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="992" height="249" alt="5" src="https://github.com/user-attachments/assets/a97a2eaa-9dde-4cab-8d3b-c1d400c6a644" />
+
 
 ### Step 5 – Commit
 
@@ -510,13 +519,14 @@ git push
 `uv.lock` be committed to version control while generated files like `.venv/`
 should not?
 
-> *Your answer:*
+> *Your answer:*pyproject.toml defines the project and its dependencies. uv.lock stores the exact versions of installed packages.
+>  It should be committed to keep the environment reproducible, while .venv/ should not be committed because it is generated locally.
 
 **Question 4.2:** `uv run python3 berechnung.py` uses the virtual
 environment's Python. What would happen if you ran `python3 berechnung.py`
 directly (without `uv run`) and `rich` is not installed system-wide?
 
-> *Your answer:*
+> *Your answer:*The script would fail with a ModuleNotFoundError because the system Python does not have the rich package installed.
 
 ---
 
@@ -632,7 +642,8 @@ uv run python3 abfrage.py
 
 > **Screenshot 6:** Take a screenshot showing the query result table.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="981" height="223" alt="6" src="https://github.com/user-attachments/assets/9cb6fca9-5b99-4341-837d-a6974e2bbf7a" />
+
 
 ### Step 4 – Commit
 
@@ -648,20 +659,23 @@ git push
 query. What is the role of a cursor in the database connection model?
 Why is one connection able to hold multiple cursors simultaneously?
 
-> *Your answer:*
+> *Your answer:* A cursor executes SQL commands and retrieves query results from the database.
+> One connection can have multiple cursors because each cursor can manage its own query and result set.
 
 **Question 5.2:** The connection parameters (username, password, host) are
 written directly in the script as `DB_CONFIG`. Why is this a security problem
 in a real project? Name one common alternative for storing credentials outside
 the source code.
 
-> *Your answer:*
+> *Your answer:* Storing credentials in the script is a security risk because other people could access the password.
+> A common alternative is using environment variables or a separate configuration file
 
 **Question 5.3:** `cursor.fetchall()` returns a list of tuples. The script
 accesses `row[0]`, `row[1]`, etc. by index. What is the risk of this approach,
 and which `psycopg2` cursor subclass would return named columns instead?
 
-> *Your answer:*
+> *Your answer:*Using indexes can be confusing and error-prone if the column order changes.
+> psycopg2.extras.RealDictCursor returns rows with named columns instead.
 
 ---
 
@@ -755,7 +769,8 @@ from your code.
 > **Screenshot 7:** Take a screenshot showing the `curl` response and the
 > uvicorn startup log in the other terminal.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="1242" height="507" alt="7" src="https://github.com/user-attachments/assets/37171354-99f8-4118-b19e-84587ac2e3af" />
+
 
 ### Step 4 – Commit
 
@@ -773,12 +788,12 @@ git push
 automatically. What standard does it use to describe the API, and what
 advantage does machine-readable API documentation have over a PDF?
 
-> *Your answer:*
+> *Your answer:*FastAPI uses the OpenAPI standard to describe the API. Machine-readable documentation can be used automatically by tools and clients, unlike a static PDF.
 
 **Question 6.2:** The `--reload` flag is useful during development but should
 not be used in production. Why?
 
-> *Your answer:*
+> *Your answer:*--reload is only for development because it uses extra resources and can cause security and performance problems in production.
 
 ---
 
@@ -938,7 +953,8 @@ Try posting the same e-mail a second time and observe the 409 error response.
 > **Screenshot 8:** Take a screenshot showing the curl output for all three
 > endpoints, including the 409 error on the duplicate POST.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="1425" height="376" alt="8" src="https://github.com/user-attachments/assets/3002372c-7a5a-43a5-a3ec-f69e24f6544e" />
+
 
 ### Step 4 – Commit
 
@@ -955,20 +971,21 @@ git push
 What would be the security risk of building the SQL string by concatenation
 (`"VALUES ('" + mitglied.nachname + "'...)`)? Name the attack this prevents.
 
-> *Your answer:*
+> *Your answer:*Building SQL with string concatenation can allow SQL injection attacks. Parameterized queries prevent malicious input from changing the SQL command.
 
 **Question 7.2:** The `RealDictCursor` in endpoints 1 and 2 returns each row
 as a dictionary instead of a tuple. Why does this make the API response more
 useful to a client that receives the JSON output?
 
-> *Your answer:*
+> *Your answer:*A dictionary uses column names instead of positions, making the JSON response easier to understand and use for clients.
 
 **Question 7.3:** A caller of `GET /ausleihen/offen` receives a list of open
 loans without knowing anything about the underlying table structure, join logic,
 or database credentials. Name two concrete advantages this abstraction provides
 compared to giving every caller direct database access.
 
-> *Your answer:*
+> *Your answer:*The API hides database complexity and improves security because users do not need direct database access.
+> It also allows changing the database structure without affecting clients.
 
 ---
 
@@ -980,7 +997,8 @@ can call `/ausleihen/offen` without knowing SQL. What is the general software
 engineering principle behind this, and where else in a typical application
 stack does the same principle appear?
 
-> *Your answer:*
+> *Your answer:*The principle is separation of concerns, where each part has a specific responsibility.
+> The same principle appears between frontend, backend, and database layers in a typical application.
 
 **Question B – Stateless HTTP vs. database connections:**  
 Each of the three endpoints opens a new database connection and closes it after
@@ -988,7 +1006,8 @@ the query. In a production system with hundreds of simultaneous requests this
 would be inefficient. What is the standard solution, and which Python library
 provides it for `psycopg2`?
 
-> *Your answer:*
+> *Your answer:*The standard solution is using a connection pool, which reuses existing database connections.
+> For psycopg2, this is provided by psycopg2.pool.
 
 **Question C – Authentication:**  
 The API currently has no access control — anyone who can reach the server on
@@ -997,7 +1016,8 @@ to a FastAPI application are **JWT tokens** (stateless, validated by the API
 itself) and **Keycloak** (external identity provider, acting as middleware).
 What is the main operational difference between the two approaches?
 
-> *Your answer:*
+> *Your answer:*JWT authentication is handled directly by the API using tokens, while Keycloak is an external service that manages users and authentication.
+>  Keycloak separates identity management from the application.
 
 **Question D – The abstraction chain:**  
 You have now built a complete chain: raw data in PostgreSQL → SQL query in
@@ -1005,7 +1025,8 @@ Python → JSON response from FastAPI → curl client. Describe in two sentences
 what each link in this chain contributes and why removing any one of them
 would make the system harder to use or maintain.
 
-> *Your answer:*
+> *Your answer:*PostgreSQL stores the data, Python executes the SQL queries, and FastAPI provides the data through a simple HTTP interface.
+>  The client can use the API without knowing the database details, making the system easier to maintain and extend.
 
 ---
 
